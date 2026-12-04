@@ -1,0 +1,9 @@
+# Install PyTorch first, choosing the build for your machine: https://pytorch.org/get-started/locally/
+#   GPU (CUDA 11.8):  pip install torch --index-url https://download.pytorch.org/whl/cu118
+#   CPU only:         pip install torch
+keras>=3.6,<4
+numpy
+pandas
+matplotlib
+scikit-learn
+pillow
