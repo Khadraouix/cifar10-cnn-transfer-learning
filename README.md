@@ -29,7 +29,7 @@ for another vehicle).
 - `history/`: loss / accuracy on the train and validation sets at every epoch (CSV).
 - `configs/`: hyperparameters, architecture summary, number of parameters and training time of each model (JSON).
 - `figs/`: all figures. `preds/`: predicted test probabilities, ranking and summary tables.
-- `prepare_data.py`: recreates `data/cifar10.npz` (see the header of the file).
+- `prepare_data.py`: how `data/cifar10.npz` was built (see the header of the file).
 - `Texte_oral_CIFAR10.md`: script of the oral presentation and preparation for the questions (in French).
 
 ## Training method
@@ -48,8 +48,8 @@ jupyter notebook CIFAR10_CNN_TransferLearning.ipynb
 ```
 
 The notebook reloads the saved models when they exist (`FORCE_RETRAIN = False`), so it runs in a few minutes
-without retraining. The dataset file `data/cifar10.npz` is not in the repository (175 MB): if it is missing,
-the notebook downloads CIFAR-10 through `keras.datasets`. The ImageNet weights of MobileNet are downloaded
+without retraining. The dataset file `data/cifar10.npz` (175 MB) is not in the repository: if it is missing,
+the notebook downloads it from the `dataset-v1` release of this repository. The ImageNet weights of MobileNet are downloaded
 automatically by Keras when model 4 is retrained.
 
 Trainings 1, 2 and 4 were run with the TensorFlow backend on CPU; trainings 3 and 5 with the PyTorch backend

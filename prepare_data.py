@@ -1,7 +1,7 @@
 """Creates data/cifar10.npz from the GitHub mirror of CIFAR-10 (JPEG images sorted by class).
    git clone --depth 1 https://github.com/YoongiKim/CIFAR-10-images.git data/cifar_src
    python prepare_data.py
-On Colab you can also simply use keras.datasets.cifar10.load_data() (the notebook does it automatically)."""
+The resulting file is also published in the dataset-v1 release; the notebook downloads it automatically."""
 import numpy as np, os
 from PIL import Image
 SRC = "data/cifar_src"
