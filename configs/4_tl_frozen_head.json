@@ -1,6 +1,6 @@
 {
   "type": "Transfer learning - feature extraction",
-  "backbone": "MobileNet v1 (ImageNet), gel\u00e9",
+  "backbone": "MobileNet v1 (ImageNet), frozen",
   "input_size": 96,
   "head": "Dropout0.3-Dense256-Dropout0.5-Dense10",
   "optimizer": "Adam",

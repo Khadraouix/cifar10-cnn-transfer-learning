@@ -1,9 +1,9 @@
-vraie,prédite,nb erreurs
-dog,cat,152
-cat,dog,101
-cat,frog,83
-automobile,truck,79
-deer,frog,76
-bird,frog,55
-deer,bird,54
-ship,airplane,51
+true,predicted,errors
+dog,cat,119
+cat,dog,98
+truck,automobile,46
+cat,frog,38
+deer,bird,38
+deer,cat,36
+frog,cat,32
+bird,deer,30

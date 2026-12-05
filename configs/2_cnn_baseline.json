@@ -3,7 +3,7 @@
   "blocks": "[Conv3x3(32)-Pool]-[Conv3x3(64)-Pool]-[Conv3x3(128)-Pool]-FC128",
   "optimizer": "Adam",
   "lr": 0.001,
-  "regularization": "aucune",
+  "regularization": "none",
   "name": "2_cnn_baseline",
   "n_params_total": 356810,
   "n_params_trainable": 356810,

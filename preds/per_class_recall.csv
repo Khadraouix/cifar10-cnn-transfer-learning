@@ -1,11 +1,11 @@
-,accuracy (rappel)
-cat,0.721
-dog,0.74
-deer,0.759
-bird,0.818
-horse,0.854
-automobile,0.868
-airplane,0.907
-ship,0.913
-truck,0.917
-frog,0.924
+,accuracy (recall)
+cat,0.79
+dog,0.803
+deer,0.859
+bird,0.874
+horse,0.924
+airplane,0.924
+truck,0.926
+frog,0.929
+automobile,0.958
+ship,0.959
