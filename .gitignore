@@ -4,3 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 # dataset is downloaded by `python -m src.data`
 data/
+outputs/*/last.keras
+outputs/*/resume.json

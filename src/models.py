@@ -12,16 +12,40 @@ from keras import layers, regularizers
 INPUT_SHAPE = (config.IMG_SIZE, config.IMG_SIZE, 3)
 
 
+@keras.saving.register_keras_serializable(package="eurosat")
+class RandomTranspose(layers.Layer):
+    """Swap the height and width axes of each image with probability 0.5 (training only).
+
+    Combined with random horizontal and vertical flips, this produces the 8 symmetries
+    of a square (all flips and 90-degree rotations). It replaces RandomRotation and
+    RandomZoom, which were about 20x slower than the rest of the model on this backend.
+    """
+
+    def __init__(self, seed=None, **kwargs):
+        super().__init__(**kwargs)
+        self.seed = seed
+        self.seed_generator = keras.random.SeedGenerator(seed)
+
+    def call(self, images, training=False):
+        if not training:
+            return images
+        batch = keras.ops.shape(images)[0]
+        swap = keras.random.uniform((batch, 1, 1, 1), seed=self.seed_generator) < 0.5
+        return keras.ops.where(swap, keras.ops.transpose(images, (0, 2, 1, 3)), images)
+
+    def get_config(self):
+        return {**super().get_config(), "seed": self.seed}
+
+
 def augmentation_layers():
     """Random label-preserving transformations, active only during training.
 
-    A satellite image has no natural orientation, so flips and rotations produce
-    new, equally valid training examples.
+    A satellite image has no natural orientation, so flips and 90-degree rotations
+    produce new, equally valid training examples.
     """
     return keras.Sequential([
         layers.RandomFlip("horizontal_and_vertical"),
-        layers.RandomRotation(0.25, fill_mode="reflect"),
-        layers.RandomZoom(0.1, fill_mode="reflect"),
+        RandomTranspose(),
     ], name="augmentation")
 
 

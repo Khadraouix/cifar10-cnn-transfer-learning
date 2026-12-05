@@ -11,6 +11,7 @@ Writes:
 import json
 
 from . import config, data
+from . import models  # noqa: F401  (registers the custom augmentation layer for load_model)
 
 import keras
 import matplotlib
