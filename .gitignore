@@ -1,6 +1,4 @@
-.venv/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-# dataset is downloaded by `python -m src.data`
+# CIFAR-10 arrays (175 MB): recreated by prepare_data.py or downloaded by Keras
 data/
+.ipynb_checkpoints/
+__pycache__/

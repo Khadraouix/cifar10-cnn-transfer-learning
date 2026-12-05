@@ -1,0 +1,11 @@
+,accuracy (rappel)
+cat,0.721
+dog,0.74
+deer,0.759
+bird,0.818
+horse,0.854
+automobile,0.868
+airplane,0.907
+ship,0.913
+truck,0.917
+frog,0.924
